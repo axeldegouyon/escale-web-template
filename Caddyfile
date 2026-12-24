@@ -1,0 +1,43 @@
+# Serves the three apps. Put a reverse proxy that speaks HTTPS in front of it.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy same-origin
+		# "?" leaves the value that a path below sets
+		?Cross-Origin-Resource-Policy same-origin
+		?Cache-Control no-cache
+		-Server
+	}
+
+	# Nothing runs but the files of this server, and data goes to the Core and the analytics only
+	@framed path /widget/ /widget/index.html
+	@alone not path /widget/ /widget/index.html
+	header @alone Content-Security-Policy "default-src 'none'; script-src 'self' {$ESCALE_CAPTCHA_ORIGINS}; style-src 'self'; img-src 'self' blob: {$ESCALE_CORE_URL}; connect-src 'self' {$ESCALE_CORE_URL} {$ESCALE_ANALYTICS_URL}; frame-src {$ESCALE_CAPTCHA_ORIGINS} 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+	header @framed Content-Security-Policy "default-src 'none'; script-src 'self' {$ESCALE_CAPTCHA_ORIGINS}; style-src 'self'; img-src 'self' blob: {$ESCALE_CORE_URL}; connect-src 'self' {$ESCALE_CORE_URL} {$ESCALE_ANALYTICS_URL}; frame-src {$ESCALE_CAPTCHA_ORIGINS} 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'self' {$ESCALE_WIDGET_ORIGINS}"
+
+	# The names of these files change with their content
+	header /assets/* Cache-Control "public, max-age=31536000, immutable"
+
+	# The pages of the host app load this script from another site
+	header /widget/loader.js Cross-Origin-Resource-Policy cross-origin
+	header /widget/loader.js Cache-Control "public, max-age=300"
+
+	handle /config.json {
+		header Content-Type application/json
+		respond `{"coreUrl":"{$ESCALE_CORE_URL}","signInUrl":"{$ESCALE_SIGN_IN_URL}","analytics":{"driver":"{$ESCALE_ANALYTICS_DRIVER}","url":"{$ESCALE_ANALYTICS_URL}","websiteId":"{$ESCALE_ANALYTICS_WEBSITE_ID}"}}`
+	}
+	handle {
+		file_server
+	}
+}

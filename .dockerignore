@@ -1,0 +1,16 @@
+**
+!package.json
+!package-lock.json
+!.npmrc
+!vendor
+!vite.config.ts
+!tsconfig.json
+!index.html
+!public
+!scripts
+!shared
+!customer
+!admin
+!widget
+!Caddyfile
+!server

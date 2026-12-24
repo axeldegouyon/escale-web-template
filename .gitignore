@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+/site/
+*.tsbuildinfo
+
+# Local configuration and secrets: only the example is committed
+.env
+.env.*
+!.env.example
+public/config.json
+
+# Test reports
+test-results/
+playwright-report/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# AI agent settings
+# (the devlog is versioned)
+.claude/
+.agent/*
+!.agent/devlog.md

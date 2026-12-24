@@ -1,0 +1,122 @@
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100dvh;
+}
+.app > main {
+  min-height: 0;
+  overflow-y: auto;
+}
+.app > main:focus {
+  outline: none;
+}
+.skip {
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  top: -4rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+}
+.skip:focus {
+  top: 0.5rem;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.bar .brand {
+  margin-inline-end: auto;
+}
+.framed .bar strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.framed .bar {
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  padding: 0.5rem;
+}
+.framed .bar .brand {
+  min-width: 0;
+}
+.bar .logo {
+  height: 2rem;
+  width: auto;
+  max-width: 10rem;
+  object-fit: contain;
+}
+.bar nav {
+  display: flex;
+  gap: 0.25rem;
+}
+.bar nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.bar nav a[aria-current] {
+  background: var(--soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+/* The choice of colours names itself: its label is for screen readers */
+.bar .field > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.bar .field select {
+  border-color: transparent;
+}
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+.cards {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.cards li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding-inline-end: 1rem;
+}
+.cards a {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+.post.customer {
+  background: var(--soft);
+}
+@media (max-width: 32rem) {
+  .bar {
+    padding: 0.25rem 0.5rem;
+  }
+}
